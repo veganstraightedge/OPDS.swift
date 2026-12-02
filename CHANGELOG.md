@@ -18,5 +18,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`OPDS.Feed`**: a catalog feed's title, links, navigation, publications, groups, facet groups, and paging, with `selfLink`, `startLink`, `searchLink`, `nextLink`, `previousLink`, `firstLink`, `lastLink`, `upLink`, and `kind` (navigation or acquisition).
 - **`OPDS.Publication`**: a publication's metadata, links, and images, with `acquisitionLinks`, `pageStreamLink`, `coverLink`, and `thumbnailLink`.
 - **`OPDS.Contributor`**, **`OPDS.Subject`**, **`OPDS.Series`**, **`OPDS.Group`**, **`OPDS.FacetGroup`**: who made a publication, what it's about, the series it's in, and a feed's groups and facets.
-- **`OPDS.Feed(atom:)`**: reads an OPDS 1.2 Atom feed. Entries without an acquisition or page streaming link are read as navigation links, titled with the entry's title.
+- **`OPDS.Feed(atom:)`**: reads an OPDS 1.2 Atom feed, its facets grouped by `opds:facetGroup`, and its OpenSearch paging. Entries without an acquisition or page streaming link are read as navigation links, titled with the entry's title.
+- **`OPDS.Publication(atom:)`**: reads an OPDS 1.2 catalog entry, with Dublin Core metadata under either namespace, `opf:role`, `schema:Series`, prices, indirect acquisitions, and Page Streaming Extension attributes. Blank values, such as an empty `<name>`, are left out.
 - **`OPDS.ParseError`**: why a document couldn't be read, such as malformed XML or a missing title.

@@ -13,6 +13,12 @@ struct AtomReader {
     root = try ElementTree.parse(data)
   }
 
+  /// The document as an entry.
+  func entry() throws -> OPDS.Publication {
+    guard root.namespace == XMLNamespace.atom, root.name == "entry" else { throw OPDS.ParseError.notAtom }
+    return try publication(root)
+  }
+
   /// The document as a feed.
   func feed() throws -> OPDS.Feed {
     guard root.namespace == XMLNamespace.atom, root.name == "feed" else { throw OPDS.ParseError.notAtom }
@@ -83,6 +89,7 @@ struct AtomReader {
     publication.summary = text(of: "summary", in: entry)
     publication.content = text(of: "content", in: entry)
     publication.subjects = entry.children("category", namespace: XMLNamespace.atom).compactMap(subject)
+    publication.series = entry.children("Series", namespace: XMLNamespace.schema).compactMap(series)
 
     for link in entry.children("link", namespace: XMLNamespace.atom).compactMap(link) {
       if link.has(rel: OPDS.Relation.image) || link.has(rel: OPDS.Relation.thumbnail) {
@@ -99,6 +106,13 @@ struct AtomReader {
     let code = element.attribute("term")
     guard let name = element.attribute("label") ?? code else { return nil }
     return OPDS.Subject(name: name, code: code, scheme: element.attribute("scheme"))
+  }
+
+  /// A `schema:Series`, with its `schema:name`, `schema:position`, and `schema:url` attributes.
+  private func series(_ element: ParsedElement) -> OPDS.Series? {
+    guard let name = element.attribute("name", namespace: XMLNamespace.schema) else { return nil }
+    let position = element.attribute("position", namespace: XMLNamespace.schema).flatMap { Double($0) }
+    return OPDS.Series(name: name, position: position, uri: element.attribute("url", namespace: XMLNamespace.schema))
   }
 
   /// The text of a DCMI Terms element, or else of the Dublin Core element with the same name.
@@ -126,14 +140,47 @@ struct AtomReader {
     link.count = element.attribute("count", namespace: XMLNamespace.thread).flatMap { Int($0) }
     link.facetGroup = element.attribute("facetGroup", namespace: XMLNamespace.opds)
     link.isActiveFacet = element.attribute("activeFacet", namespace: XMLNamespace.opds) == "true"
+    link.prices = element.children("price", namespace: XMLNamespace.opds).compactMap(price)
+    link.indirectAcquisitions = element.children("indirectAcquisition", namespace: XMLNamespace.opds).compactMap(
+      indirectAcquisition)
+    link.pageStream = pageStream(element)
+    // A page streaming href is a template, like OPDS 2.0's templated links.
+    link.templated = link.pageStream != nil
     return link
+  }
+
+  /// An `opds:price`: its `currencycode` attribute and its amount.
+  private func price(_ element: ParsedElement) -> OPDS.Price? {
+    guard let currency = element.attribute("currencycode"),
+      let amount = element.trimmedText,
+      let value = Decimal(string: amount, locale: Locale(identifier: "en_US_POSIX"))
+    else { return nil }
+    return OPDS.Price(currency: currency, value: value)
+  }
+
+  /// An `opds:indirectAcquisition`, and those nested in it.
+  private func indirectAcquisition(_ element: ParsedElement) -> OPDS.IndirectAcquisition? {
+    guard let type = element.attribute("type") else { return nil }
+    let children = element.children("indirectAcquisition", namespace: XMLNamespace.opds).compactMap(indirectAcquisition)
+    return OPDS.IndirectAcquisition(type: type, children: children)
+  }
+
+  /// A link's page streaming attributes, when it has a `pse:count`.
+  private func pageStream(_ element: ParsedElement) -> OPDS.PageStream? {
+    guard let count = element.attribute("count", namespace: XMLNamespace.pse).flatMap({ Int($0) }) else { return nil }
+    return OPDS.PageStream(
+      count: count,
+      lastRead: element.attribute("lastRead", namespace: XMLNamespace.pse).flatMap { Int($0) },
+      lastReadDate: element.attribute("lastReadDate", namespace: XMLNamespace.pse).flatMap(Timestamp.date(from:))
+    )
   }
 
   /// The `atom:author` or `atom:contributor` elements with a name.
   private func contributors(_ name: String, in parent: ParsedElement) -> [OPDS.Contributor] {
     parent.children(name, namespace: XMLNamespace.atom).compactMap { element in
       guard let name = text(of: "name", in: element) else { return nil }
-      return OPDS.Contributor(name: name, uri: text(of: "uri", in: element))
+      let role = element.attribute("role", namespace: XMLNamespace.opf)
+      return OPDS.Contributor(name: name, uri: text(of: "uri", in: element), role: role)
     }
   }
 

@@ -104,3 +104,10 @@ extension OPDS {
     }
   }
 }
+
+extension OPDS.Publication {
+  /// Reads an OPDS 1.2 catalog entry document.
+  public init(atom data: Data) throws {
+    self = try AtomReader(data: data).entry()
+  }
+}
