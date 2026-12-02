@@ -12,3 +12,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The package's scaffolding**: the `OPDS` library, scripts, CI, and `swift format` settings.
 - **`OPDS.MediaType`**: the media types of OPDS 1.2 feeds and entries, OPDS 2.0 feeds and publications, and OpenSearch descriptions.
 - **`OPDS.Relation`**: the link relations OPDS and the Page Streaming Extension define, and `opds1(_:)` / `opds2(_:)` to translate acquisition relations between OPDS 1.2's URIs and OPDS 2.0's short names.
+- **`OPDS.Link`**: a link with its relations, type, title, image size, item count, facet group, prices, indirect acquisitions, and Page Streaming Extension details. `expand(_:)` fills in an OPDS 2.0 URI template, such as a search link's `{?query}`.
+- **`OPDS.Link.pageHref(pageNumber:maxWidth:)`** and **`pageURL(pageNumber:maxWidth:)`**: one page of an OPDS Page Streaming Extension stream, with `{pageNumber}` and `{maxWidth}` filled in, even when the server percent-encoded their braces.
+- **`OPDS.Price`**, **`OPDS.IndirectAcquisition`**, **`OPDS.PageStream`**: what an acquisition costs, what it ends up giving, and how many pages a stream has and where reading left off.
