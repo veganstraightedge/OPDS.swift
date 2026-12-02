@@ -125,3 +125,22 @@ extension OPDS.Feed {
     self = try JSONReader(data: data).feed()
   }
 }
+
+extension OPDS.Feed {
+  /// Reads an OPDS 1.2 Atom feed or an OPDS 2.0 JSON feed, told apart by their first character.
+  ///
+  /// A UTF-8 byte order mark and whitespace before it are skipped. A `<` starts Atom, and a `{`
+  /// starts JSON.
+  public init(data: Data) throws {
+    var bytes = data[...]
+    if bytes.starts(with: [0xEF, 0xBB, 0xBF]) {
+      bytes = bytes.dropFirst(3)
+    }
+    let whitespace: Set<UInt8> = [0x20, 0x09, 0x0A, 0x0D]
+    switch bytes.first(where: { !whitespace.contains($0) }) {
+    case UInt8(ascii: "<"): self = try OPDS.Feed(atom: data)
+    case UInt8(ascii: "{"): self = try OPDS.Feed(json: data)
+    default: throw OPDS.ParseError.unrecognizedFormat
+    }
+  }
+}
