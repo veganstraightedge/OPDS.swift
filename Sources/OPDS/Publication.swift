@@ -111,3 +111,10 @@ extension OPDS.Publication {
     self = try AtomReader(data: data).entry()
   }
 }
+
+extension OPDS.Publication {
+  /// Reads an OPDS 2.0 publication document.
+  public init(json data: Data) throws {
+    self = try JSONReader(data: data).publication()
+  }
+}

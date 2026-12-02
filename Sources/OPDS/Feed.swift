@@ -118,3 +118,10 @@ extension OPDS.Feed {
     self = try AtomReader(data: data).feed()
   }
 }
+
+extension OPDS.Feed {
+  /// Reads an OPDS 2.0 JSON feed.
+  public init(json data: Data) throws {
+    self = try JSONReader(data: data).feed()
+  }
+}
