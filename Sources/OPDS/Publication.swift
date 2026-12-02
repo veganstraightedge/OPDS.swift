@@ -110,23 +110,17 @@ extension OPDS.Publication {
   public init(atom data: Data) throws {
     self = try AtomReader(data: data).entry()
   }
-}
 
-extension OPDS.Publication {
   /// Reads an OPDS 2.0 publication document.
   public init(json data: Data) throws {
     self = try JSONReader(data: data).publication()
   }
-}
 
-extension OPDS.Publication {
   /// The publication as an OPDS 1.2 Atom entry document, in UTF-8.
   public func atom() -> Data {
     AtomWriter().entry(self)
   }
-}
 
-extension OPDS.Publication {
   /// The publication as an OPDS 2.0 publication document, pretty-printed with sorted keys.
   public func json() throws -> Data {
     try JSONWriter().publication(self)

@@ -117,16 +117,12 @@ extension OPDS.Feed {
   public init(atom data: Data) throws {
     self = try AtomReader(data: data).feed()
   }
-}
 
-extension OPDS.Feed {
   /// Reads an OPDS 2.0 JSON feed.
   public init(json data: Data) throws {
     self = try JSONReader(data: data).feed()
   }
-}
 
-extension OPDS.Feed {
   /// Reads an OPDS 1.2 Atom feed or an OPDS 2.0 JSON feed, told apart by their first character.
   ///
   /// A UTF-8 byte order mark and whitespace before it are skipped. A `<` starts Atom, and a `{`
@@ -143,9 +139,7 @@ extension OPDS.Feed {
     default: throw OPDS.ParseError.unrecognizedFormat
     }
   }
-}
 
-extension OPDS.Feed {
   /// The feed as OPDS 1.2 Atom, in UTF-8.
   ///
   /// Navigation links become entries; groups' links and publications become entries, each with a
@@ -154,9 +148,7 @@ extension OPDS.Feed {
   public func atom() -> Data {
     AtomWriter().feed(self)
   }
-}
 
-extension OPDS.Feed {
   /// The feed as OPDS 2.0 JSON, pretty-printed with sorted keys.
   ///
   /// OPDS 1.2's acquisition relations are written in OPDS 2.0's form, and blank values are left out.
