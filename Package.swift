@@ -15,9 +15,15 @@ let package = Package(
       targets: ["OPDS"]
     )
   ],
+  dependencies: [
+    .package(url: "https://github.com/tadija/AEXML.git", from: "4.7.4")
+  ],
   targets: [
     .target(
-      name: "OPDS"
+      name: "OPDS",
+      dependencies: [
+        .product(name: "AEXML", package: "AEXML")
+      ]
     ),
     .testTarget(
       name: "OPDSTests",

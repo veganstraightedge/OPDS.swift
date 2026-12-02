@@ -24,4 +24,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`OPDS.Feed(data:)`**: reads a feed in either format, told apart by its first character.
 - **`OPDS.OpenSearchDescription(xml:)`**: reads an OpenSearch 1.1 description, with its URLs and images. `url(type:)` finds a URL by its results' type, and `atomURL` prefers an OPDS feed's.
 - **`OPDS.OpenSearchURL.searchHref(terms:parameters:)`**: a search URL template with the search terms and other parameters filled in and percent-encoded, and OpenSearch's defaults for missing ones.
+- **`OPDS.Feed.atom()`** and **`OPDS.Publication.atom()`**: write OPDS 1.2 Atom, with every namespace declared on the root. Navigation links and groups' contents become entries, groups' with a "collection" link; OPDS 2.0's acquisition relations are written in OPDS 1.2's form. Output is the same from run to run: with no `updated` date, none is written. Uses [AEXML](https://github.com/tadija/AEXML).
 - **`OPDS.ParseError`**: why a document couldn't be read, such as malformed XML or a missing title.

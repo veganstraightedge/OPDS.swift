@@ -144,3 +144,14 @@ extension OPDS.Feed {
     }
   }
 }
+
+extension OPDS.Feed {
+  /// The feed as OPDS 1.2 Atom, in UTF-8.
+  ///
+  /// Navigation links become entries; groups' links and publications become entries, each with a
+  /// "collection" link to its group. OPDS 2.0's acquisition relations are written in OPDS 1.2's form.
+  /// Without an `updated` date, no `atom:updated` is written, though Atom wants one.
+  public func atom() -> Data {
+    AtomWriter().feed(self)
+  }
+}

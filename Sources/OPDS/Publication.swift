@@ -118,3 +118,10 @@ extension OPDS.Publication {
     self = try JSONReader(data: data).publication()
   }
 }
+
+extension OPDS.Publication {
+  /// The publication as an OPDS 1.2 Atom entry document, in UTF-8.
+  public func atom() -> Data {
+    AtomWriter().entry(self)
+  }
+}
