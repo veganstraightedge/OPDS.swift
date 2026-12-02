@@ -111,3 +111,10 @@ extension OPDS {
     }
   }
 }
+
+extension OPDS.Feed {
+  /// Reads an OPDS 1.2 Atom feed.
+  public init(atom data: Data) throws {
+    self = try AtomReader(data: data).feed()
+  }
+}

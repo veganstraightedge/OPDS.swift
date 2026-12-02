@@ -18,4 +18,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`OPDS.Feed`**: a catalog feed's title, links, navigation, publications, groups, facet groups, and paging, with `selfLink`, `startLink`, `searchLink`, `nextLink`, `previousLink`, `firstLink`, `lastLink`, `upLink`, and `kind` (navigation or acquisition).
 - **`OPDS.Publication`**: a publication's metadata, links, and images, with `acquisitionLinks`, `pageStreamLink`, `coverLink`, and `thumbnailLink`.
 - **`OPDS.Contributor`**, **`OPDS.Subject`**, **`OPDS.Series`**, **`OPDS.Group`**, **`OPDS.FacetGroup`**: who made a publication, what it's about, the series it's in, and a feed's groups and facets.
+- **`OPDS.Feed(atom:)`**: reads an OPDS 1.2 Atom feed. Entries without an acquisition or page streaming link are read as navigation links, titled with the entry's title.
 - **`OPDS.ParseError`**: why a document couldn't be read, such as malformed XML or a missing title.
