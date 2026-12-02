@@ -23,7 +23,17 @@ struct AtomReader {
     feed.updated = text(of: "updated", in: root).flatMap(Timestamp.date(from:))
     feed.icon = text(of: "icon", in: root)
     feed.authors = contributors("author", in: root)
-    feed.links = root.children("link", namespace: XMLNamespace.atom).compactMap(link)
+    feed.numberOfItems = openSearch("totalResults")
+    feed.itemsPerPage = openSearch("itemsPerPage")
+    feed.startIndex = openSearch("startIndex")
+
+    for link in root.children("link", namespace: XMLNamespace.atom).compactMap(link) {
+      if link.has(rel: OPDS.Relation.facet) {
+        feed.facetGroups = adding(facet: link, to: feed.facetGroups)
+      } else {
+        feed.links.append(link)
+      }
+    }
 
     for entry in root.children("entry", namespace: XMLNamespace.atom) {
       if isPublication(entry) {
@@ -33,6 +43,24 @@ struct AtomReader {
       }
     }
     return feed
+  }
+
+  /// `groups` with `facet` added to the group its `opds:facetGroup` names, or to a new group at
+  /// the end; facets naming no group go in a group titled "".
+  private func adding(facet: OPDS.Link, to groups: [OPDS.FacetGroup]) -> [OPDS.FacetGroup] {
+    var groups = groups
+    let title = facet.facetGroup ?? ""
+    if let index = groups.firstIndex(where: { $0.title == title }) {
+      groups[index].links.append(facet)
+    } else {
+      groups.append(OPDS.FacetGroup(title: title, links: [facet]))
+    }
+    return groups
+  }
+
+  /// The number in the feed's OpenSearch element with this name.
+  private func openSearch(_ name: String) -> Int? {
+    root.child(name, namespace: XMLNamespace.openSearch)?.trimmedText.flatMap { Int($0) }
   }
 
   /// Whether an entry has an acquisition or page streaming link.
@@ -95,6 +123,9 @@ struct AtomReader {
     link.rels = element.attribute("rel").map { [$0] } ?? []
     link.type = element.attribute("type")
     link.title = element.attribute("title")
+    link.count = element.attribute("count", namespace: XMLNamespace.thread).flatMap { Int($0) }
+    link.facetGroup = element.attribute("facetGroup", namespace: XMLNamespace.opds)
+    link.isActiveFacet = element.attribute("activeFacet", namespace: XMLNamespace.opds) == "true"
     return link
   }
 
