@@ -155,3 +155,12 @@ extension OPDS.Feed {
     AtomWriter().feed(self)
   }
 }
+
+extension OPDS.Feed {
+  /// The feed as OPDS 2.0 JSON, pretty-printed with sorted keys.
+  ///
+  /// OPDS 1.2's acquisition relations are written in OPDS 2.0's form, and blank values are left out.
+  public func json() throws -> Data {
+    try JSONWriter().feed(self)
+  }
+}

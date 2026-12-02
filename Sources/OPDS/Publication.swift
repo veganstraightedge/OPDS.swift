@@ -125,3 +125,10 @@ extension OPDS.Publication {
     AtomWriter().entry(self)
   }
 }
+
+extension OPDS.Publication {
+  /// The publication as an OPDS 2.0 publication document, pretty-printed with sorted keys.
+  public func json() throws -> Data {
+    try JSONWriter().publication(self)
+  }
+}
