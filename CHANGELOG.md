@@ -15,3 +15,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`OPDS.Link`**: a link with its relations, type, title, image size, item count, facet group, prices, indirect acquisitions, and Page Streaming Extension details. `expand(_:)` fills in an OPDS 2.0 URI template, such as a search link's `{?query}`.
 - **`OPDS.Link.pageHref(pageNumber:maxWidth:)`** and **`pageURL(pageNumber:maxWidth:)`**: one page of an OPDS Page Streaming Extension stream, with `{pageNumber}` and `{maxWidth}` filled in, even when the server percent-encoded their braces.
 - **`OPDS.Price`**, **`OPDS.IndirectAcquisition`**, **`OPDS.PageStream`**: what an acquisition costs, what it ends up giving, and how many pages a stream has and where reading left off.
+- **`OPDS.Feed`**: a catalog feed's title, links, navigation, publications, groups, facet groups, and paging, with `selfLink`, `startLink`, `searchLink`, `nextLink`, `previousLink`, `firstLink`, `lastLink`, `upLink`, and `kind` (navigation or acquisition).
+- **`OPDS.Publication`**: a publication's metadata, links, and images, with `acquisitionLinks`, `pageStreamLink`, `coverLink`, and `thumbnailLink`.
+- **`OPDS.Contributor`**, **`OPDS.Subject`**, **`OPDS.Series`**, **`OPDS.Group`**, **`OPDS.FacetGroup`**: who made a publication, what it's about, the series it's in, and a feed's groups and facets.
