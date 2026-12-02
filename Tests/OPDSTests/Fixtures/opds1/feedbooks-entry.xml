@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entry xmlns="http://www.w3.org/2005/Atom" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:schema="http://schema.org/" xmlns:opf="http://www.idpf.org/2007/opf" xmlns:a11y="http://www.idpf.org/epub/vocab/package/a11y/#">
+<title>Broken Bond</title>
+<id>https://www.feedbooks.com/item/7021492</id>
+<dcterms:identifier xsi:type="dcterms:URI">urn:ISBN:9781004206742</dcterms:identifier>
+<dcterms:format>application/audiobook+json</dcterms:format>
+<author>
+  <name>Kerry Barnes</name>
+  <uri>https://catalog.feedbooks.com/browse/recent.atom?author_ids=1076583&amp;languages=en</uri>
+</author>
+<contributor opf:role="nrt">
+  <name>Annie Aldington</name>
+  <uri>https://catalog.feedbooks.com/browse/recent.atom?contributor_ids=1497477&amp;languages=en</uri>
+</contributor>
+<published>2025-10-01T13:32:47Z</published>
+<updated>2026-09-11T09:35:26Z</updated>
+<dcterms:language>en</dcterms:language>
+<dcterms:publisher>Clipper Audiobooks</dcterms:publisher>
+<dcterms:abridged>false</dcterms:abridged>
+<dcterms:duration>40293</dcterms:duration>
+<dcterms:issued>2025-06-30</dcterms:issued>
+<summary>Bonds are tested in a gripping story of betrayal, vengeance, and deadly ambition . . .Carrie and Dottie raised Billy and Jesse Murphy to have each other’s backs, no matter what.But on one fateful night, as Billy takes his girlfriend Willow on a date, his world takes a devastating turn.A few days later, after a shocking revelation, the bond between the two brothers is broken – maybe forever.At the same time, Cas Ferrier’s life is set to nosedive for a completely different reason. A long-buried heist, thought forgotten, returns with a vengeance, unleashing a ruthless killer with a thirst for bloodshed.Family is everything to Billy, and when he witnesses a disturbing scene that can never be unseen, Dottie wonders if Billy will ever be the same again.With revenge on their minds, will Billy and Cas uncover who is behind the series of devastating events?</summary>
+<dcterms:extent>955 MB</dcterms:extent>
+<schema:Series schema:position="3" schema:name="Carrie Verne" schema:url="https://catalog.feedbooks.com/series/177192"/>
+<category label="Fiction" term="FBFIC000000" scheme="http://www.feedbooks.com/categories"/>
+<category label="Mystery &amp; detective" term="FBFIC022000" scheme="http://www.feedbooks.com/categories"/>
+<category label="Thrillers" term="FBFIC031000" scheme="http://www.feedbooks.com/categories"/>
+<category label="General" term="READ0000" scheme="http://schema.org/Audience"/>
+<link type="text/html" rel="alternate" title="View on Cantook Market" href="https://www.feedbooks.com/item/7021492"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://covers.feedbooks.net/item/7021492.jpg?size=large&amp;t=1759347475"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://covers.feedbooks.net/item/7021492.jpg?t=1759347475"/>
+  <content type="html">&lt;p&gt;Bonds are tested in a gripping story of betrayal, vengeance, and deadly ambition . . .&lt;br&gt;&lt;br&gt;Carrie and Dottie raised Billy and Jesse Murphy to have each other’s backs, no matter what.&lt;br&gt;&lt;br&gt;But on one fateful night, as Billy takes his girlfriend Willow on a date, his world takes a devastating turn.&lt;br&gt;&lt;br&gt;A few days later, after a shocking revelation, the bond between the two brothers is broken – maybe forever.&lt;br&gt;&lt;br&gt;At the same time, Cas Ferrier’s life is set to nosedive for a completely different reason. A long-buried heist, thought forgotten, returns with a vengeance, unleashing a ruthless killer with a thirst for bloodshed.&lt;br&gt;&lt;br&gt;Family is everything to Billy, and when he witnesses a disturbing scene that can never be unseen, Dottie wonders if Billy will ever be the same again.&lt;br&gt;&lt;br&gt;With revenge on their minds, will Billy and Cas uncover who is behind the series of devastating events?&lt;/p&gt;</content>
+  <contributor>
+    <name>Annie Aldington</name>
+    <uri>https://catalog.feedbooks.com/browse/recent.atom?contributor_ids=1497477&amp;languages=en</uri>
+  </contributor>
+  <link type="application/atom+xml;profile=opds-catalog;type=entry" rel="self" href="https://catalog.feedbooks.com/item/7021492.atom"/>
+<link type="application/atom+xml;profile=opds-catalog;kind=acquisition" rel="http://www.feedbooks.com/opds/same_series" title="Carrie Verne" href="https://catalog.feedbooks.com/series/177192.atom?languages=en"/>
+<link type="application/atom+xml;profile=opds-catalog;kind=acquisition" rel="http://www.feedbooks.com/opds/same_author" title="More books by Kerry Barnes" href="https://catalog.feedbooks.com/browse/recent.atom?author_ids=1076583&amp;languages=en"/>
+<link type="application/atom+xml;profile=opds-catalog;kind=acquisition" rel="related" title="From the same publisher" href="https://catalog.feedbooks.com/browse/recent.atom?imprint_ids=115928&amp;languages=en"/>
+</entry>

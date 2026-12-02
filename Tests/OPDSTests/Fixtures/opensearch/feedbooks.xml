@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>Cantook Market</ShortName>
+  <Description>Search on Feedbooks</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <OutputEncoding>UTF-8</OutputEncoding>
+  <Image type="image/x-icon" width="16" height="16">https://www.feedbooks.com/favicon--cantook.ico</Image>
+  <Url type="text/html" template="https://catalog.feedbooks.com/search.html?query={searchTerms}"/>
+  <Url type="application/atom+xml" template="https://catalog.feedbooks.com/search.atom?query={searchTerms}"/>
+  <Url type="application/atom+xml;profile=opds-catalog;kind=acquisition" template="https://catalog.feedbooks.com/search.atom?query={searchTerms}"/>
+  <Query role="example" searchTerms="robot" />
+</OpenSearchDescription>

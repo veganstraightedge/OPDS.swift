@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entry xmlns="http://www.w3.org/2005/Atom" 
+    xmlns:thr="http://purl.org/syndication/thread/1.0"
+    xmlns:dcterms="http://purl.org/dc/terms/" 
+    xmlns:opds="http://opds-spec.org/2010/catalog"
+    xmlns:pse="http://vaemendis.net/opds-pse/ns" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:schema="http://schema.org/">
+
+    <link rel="start" href="/api/opds" type="application/atom+xml;profile=opds-catalog;kind=navigation" />
+    <link rel="self" href="/api/opds/c3f5875c3ffd57a12eb17d200192b57f6638b257" type="application/atom+xml;type=entry;profile=opds-catalog" />
+
+    <title>Endless Monday Zine Volume 1</title>
+    <id>urn:lrr:c3f5875c3ffd57a12eb17d200192b57f6638b257</id>
+    <updated>2026-07-13T21:11:12Z</updated>
+    <published>2026-07-13T21:11:12Z</published>
+    <author>
+        <name></name>
+    </author>
+    <rights></rights>
+    <dcterms:language></dcterms:language>
+    <dcterms:publisher></dcterms:publisher>
+    <dcterms:issued></dcterms:issued>
+    
+    <category term="Archive" />
+    
+    <summary>date_added:1783977072</summary>
+
+    <link rel="http://opds-spec.org/image" href="/api/archives/c3f5875c3ffd57a12eb17d200192b57f6638b257/thumbnail" type="image/jpeg" />
+    <link rel="http://opds-spec.org/image/thumbnail" href="/api/archives/c3f5875c3ffd57a12eb17d200192b57f6638b257/thumbnail" type="image/jpeg" />
+    <link rel="http://opds-spec.org/acquisition" href="/api/archives/c3f5875c3ffd57a12eb17d200192b57f6638b257/download" title="Download/Read"
+        type="application/pdf" />
+    <link rel="http://vaemendis.net/opds-pse/stream" type="image/jpeg"
+        href="/api/opds/c3f5875c3ffd57a12eb17d200192b57f6638b257/pse?page=%7BpageNumber%7D" pse:count="10" 
+         
+         />
+    <link type="text/html" rel="alternate" title="Open in LANraragi" href="/reader?id=c3f5875c3ffd57a12eb17d200192b57f6638b257" />
+
+</entry>

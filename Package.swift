@@ -21,7 +21,8 @@ let package = Package(
     ),
     .testTarget(
       name: "OPDSTests",
-      dependencies: ["OPDS"]
+      dependencies: ["OPDS"],
+      resources: [.copy("Fixtures")]
     ),
   ]
 )
