@@ -26,11 +26,57 @@ struct AtomReader {
     feed.links = root.children("link", namespace: XMLNamespace.atom).compactMap(link)
 
     for entry in root.children("entry", namespace: XMLNamespace.atom) {
-      if let navigation = try navigationLink(entry) {
+      if isPublication(entry) {
+        feed.publications.append(try publication(entry))
+      } else if let navigation = try navigationLink(entry) {
         feed.navigation.append(navigation)
       }
     }
     return feed
+  }
+
+  /// Whether an entry has an acquisition or page streaming link.
+  private func isPublication(_ entry: ParsedElement) -> Bool {
+    entry.children("link", namespace: XMLNamespace.atom).compactMap(link).contains { link in
+      link.isAcquisition || link.has(rel: OPDS.Relation.pageStream)
+    }
+  }
+
+  private func publication(_ entry: ParsedElement) throws -> OPDS.Publication {
+    var publication = OPDS.Publication(title: try title(of: entry))
+    publication.identifier = text(of: "id", in: entry)
+    publication.subtitle = text(of: "subtitle", in: entry)
+    publication.authors = contributors("author", in: entry)
+    publication.contributors = contributors("contributor", in: entry)
+    publication.publisher = dublinCore("publisher", in: entry)
+    publication.language = dublinCore("language", in: entry)
+    publication.published = dublinCore("issued", in: entry) ?? text(of: "published", in: entry)
+    publication.updated = text(of: "updated", in: entry).flatMap(Timestamp.date(from:))
+    publication.summary = text(of: "summary", in: entry)
+    publication.content = text(of: "content", in: entry)
+    publication.subjects = entry.children("category", namespace: XMLNamespace.atom).compactMap(subject)
+
+    for link in entry.children("link", namespace: XMLNamespace.atom).compactMap(link) {
+      if link.has(rel: OPDS.Relation.image) || link.has(rel: OPDS.Relation.thumbnail) {
+        publication.images.append(link)
+      } else {
+        publication.links.append(link)
+      }
+    }
+    return publication
+  }
+
+  /// An `atom:category`: its label, or else its term, as the name.
+  private func subject(_ element: ParsedElement) -> OPDS.Subject? {
+    let code = element.attribute("term")
+    guard let name = element.attribute("label") ?? code else { return nil }
+    return OPDS.Subject(name: name, code: code, scheme: element.attribute("scheme"))
+  }
+
+  /// The text of a DCMI Terms element, or else of the Dublin Core element with the same name.
+  private func dublinCore(_ name: String, in parent: ParsedElement) -> String? {
+    parent.child(name, namespace: XMLNamespace.dcterms)?.trimmedText
+      ?? parent.child(name, namespace: XMLNamespace.dcElements)?.trimmedText
   }
 
   /// An entry with no acquisition or page streaming link, as a link to browse to: its first link
