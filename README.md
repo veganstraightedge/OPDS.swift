@@ -55,7 +55,7 @@ let publication = try OPDS.Publication(json: data)    // an OPDS 2.0 publication
 let atom = feed.atom()          // OPDS 1.2 Atom, as UTF-8 Data
 let json = try feed.json()      // OPDS 2.0 JSON, pretty-printed with sorted keys
 
-let feed = OPDS.Feed(
+let catalog = OPDS.Feed(
   title: "My catalog",
   updated: Date(),
   links: [OPDS.Link(href: "/opds", rels: ["self"], type: OPDS.MediaType.navigationFeed)],
