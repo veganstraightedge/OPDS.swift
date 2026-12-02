@@ -22,4 +22,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`OPDS.Publication(atom:)`**: reads an OPDS 1.2 catalog entry, with Dublin Core metadata under either namespace, `opf:role`, `schema:Series`, prices, indirect acquisitions, and Page Streaming Extension attributes. Blank values, such as an empty `<name>`, are left out.
 - **`OPDS.Feed(json:)`** and **`OPDS.Publication(json:)`**: read an OPDS 2.0 feed and publication, with its navigation, publications, groups, facets, and paging. Values OPDS 2.0 lets be a string, an object, or an array of either, such as authors, subjects, and series, are read in every form; a language map's English value is read as its title.
 - **`OPDS.Feed(data:)`**: reads a feed in either format, told apart by its first character.
+- **`OPDS.OpenSearchDescription(xml:)`**: reads an OpenSearch 1.1 description, with its URLs and images. `url(type:)` finds a URL by its results' type, and `atomURL` prefers an OPDS feed's.
+- **`OPDS.OpenSearchURL.searchHref(terms:parameters:)`**: a search URL template with the search terms and other parameters filled in and percent-encoded, and OpenSearch's defaults for missing ones.
 - **`OPDS.ParseError`**: why a document couldn't be read, such as malformed XML or a missing title.
