@@ -45,6 +45,11 @@ extension OPDS {
       self = try OpenSearchReader(data: data).description()
     }
 
+    /// The description as an OpenSearch 1.1 description document, in UTF-8.
+    public func xml() -> Data {
+      OpenSearchWriter().xml(self)
+    }
+
     /// The first URL whose results have exactly this media type.
     public func url(type: String) -> OpenSearchURL? {
       urls.first { $0.type == type }

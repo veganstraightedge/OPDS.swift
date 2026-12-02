@@ -64,3 +64,17 @@ import Testing
     }
   }
 }
+
+@Suite("Writing OpenSearch descriptions") struct OpenSearchWritingTests {
+  @Test(arguments: ["opensearch/standard-ebooks.xml", "opensearch/feedbooks.xml", "opensearch/cops.xml"])
+  func roundTripsADescription(fixture: String) throws {
+    let description = try OPDS.OpenSearchDescription(xml: Fixture.data(fixture))
+    #expect(try OPDS.OpenSearchDescription(xml: description.xml()) == description)
+  }
+
+  @Test func writesTheOpenSearchNamespace() {
+    let xml = String(decoding: OPDS.OpenSearchDescription(shortName: "Search").xml(), as: UTF8.self)
+    #expect(xml.contains(#"<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">"#))
+    #expect(xml.contains("<ShortName>Search</ShortName>"))
+  }
+}
